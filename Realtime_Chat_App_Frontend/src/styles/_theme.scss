@@ -1,0 +1,59 @@
+// Design System Specification: Luminous Connectivity (Stitch Aligned)
+
+$surface: #0b0e14;
+$surface-container: #161a21;
+$surface-container-low: #10131a;
+$surface-container-high: #1c2028;
+$surface-container-highest: #22262f;
+$surface-variant: #22262f;
+
+$primary: #ff80e4;
+$primary-container: #ff61e3;
+$on-primary: #5a0050;
+$on-primary-fixed: #000000;
+
+$secondary: #00e3fd;
+$secondary-container: #006875;
+$on-secondary: #004d57;
+
+$tertiary: #ffcd67;
+$tertiary-container: #fdbc00;
+
+$error: #ff6e84;
+
+$text-main: #ecedf6; // on-surface
+$text-muted: #a9abb3; // on-surface-variant
+$outline-variant: rgba(69, 72, 79, 0.2);
+
+$radius-lg: 1rem;
+$radius-xl: 2rem;
+$radius-xxl: 3rem;
+$radius-full: 9999px;
+
+// Legacy support for older components
+$round-full: 9999px;
+$round-xl: 3rem;
+$round-md: 1rem;
+
+$font-headline: 'Plus Jakarta Sans', sans-serif;
+$font-body: 'Inter', sans-serif;
+
+$transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+@mixin glass {
+    background: rgba(34, 38, 47, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+@mixin neon-glow-primary {
+    box-shadow: 0 0 20px rgba(255, 128, 228, 0.2);
+}
+
+@mixin neon-glow-secondary {
+    box-shadow: 0 0 20px rgba(0, 227, 253, 0.2);
+}
+
+@mixin neon-gradient($color1, $color2) {
+    background: linear-gradient(135deg, $color1, $color2);
+}

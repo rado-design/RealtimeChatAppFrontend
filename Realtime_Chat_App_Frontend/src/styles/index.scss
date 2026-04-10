@@ -1,0 +1,58 @@
+@use './theme' as *;
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: $surface;
+    color: $text-main;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.pill-button {
+    @include neon-gradient($primary, $primary-container);
+    border: none;
+    border-radius: $round-full;
+    color: $on-primary;
+    padding: 12px 24px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: $transition-smooth;
+
+    &:hover {
+        filter: brightness(1.1);
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+.input-pill {
+    background: $surface-container-highest;
+    border: none;
+    border-radius: $round-full;
+    padding: 12px 20px;
+    color: $text-main;
+    outline: none;
+    transition: $transition-smooth;
+
+    &:focus {
+        box-shadow: 0 0 0 2px rgba($secondary, 0.3);
+    }
+}
