@@ -1,0 +1,448 @@
+@use '../../../styles/theme' as *;
+
+.contacts-page {
+    flex: 1;
+    min-height: 100%;
+    background-color: $surface;
+
+    // Header — same visual style as GalleryPage
+    .contacts-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        height: 64px;
+        background-color: rgba($surface, 0.8);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        z-index: 40;
+        position: sticky;
+        top: 0;
+        flex-shrink: 0;
+
+        .search-bar {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background-color: $surface-container;
+            border-radius: 9999px;
+            padding: 6px 16px;
+
+            @media (min-width: 640px) {
+                display: flex;
+            }
+
+            input {
+                background: none;
+                border: none;
+                outline: none;
+                color: $on-surface;
+                font-size: 0.875rem;
+                width: 220px;
+
+                &::placeholder {
+                    color: $on-surface-variant;
+                    opacity: 0.5;
+                }
+            }
+
+            .material-symbols-outlined {
+                color: $on-surface-variant;
+                font-size: 20px;
+            }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: auto;
+
+            .icon-btn {
+                background: none;
+                border: none;
+                color: $on-surface-variant;
+                cursor: pointer;
+                padding: 8px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                transition: all 0.2s;
+
+                &:hover {
+                    color: $on-surface;
+                    background-color: $surface-variant;
+                }
+            }
+
+            .user-avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                border: 2px solid rgba($primary, 0.2);
+                object-fit: cover;
+                margin-left: 8px;
+            }
+        }
+    }
+
+    // Content
+    .contacts-content {
+        padding: 40px 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+
+        // Top row: title + filter tabs
+        .contacts-top {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 32px;
+
+            @media (min-width: 768px) {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .page-title {
+                h2 {
+                    font-family: $font-headline;
+                    font-size: 2rem;
+                    font-weight: 800;
+                    letter-spacing: -0.02em;
+                    color: $on-surface;
+                    margin-bottom: 4px;
+                }
+
+                p {
+                    color: $on-surface-variant;
+                    font-size: 0.9rem;
+                }
+            }
+
+            .filter-tabs {
+                display: flex;
+                padding: 4px;
+                background-color: $surface-container;
+                border-radius: 9999px;
+
+                .tab-btn {
+                    padding: 8px 24px;
+                    border-radius: 9999px;
+                    font-size: 0.875rem;
+                    font-weight: 600;
+                    border: none;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                    background: none;
+                    color: $on-surface-variant;
+
+                    &:hover:not(.active) {
+                        color: $on-surface;
+                    }
+
+                    &.active {
+                        background-color: $tertiary;
+                        color: $on-tertiary;
+                        box-shadow: 0 4px 12px rgba(255, 205, 103, 0.3);
+                    }
+                }
+            }
+        }
+
+        // Contact cards grid
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+
+            @media (min-width: 768px) {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @media (min-width: 1024px) {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .contact-card {
+            background: rgba($surface-container, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: $radius-lg;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+            &:hover {
+                border-color: rgba($primary, 0.2);
+                box-shadow: 0 0 20px rgba(255, 128, 228, 0.05);
+            }
+
+            .card-glow {
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 96px;
+                height: 96px;
+                border-radius: 50%;
+                filter: blur(32px);
+                transform: translate(50%, -50%);
+                pointer-events: none;
+
+                &.glow-primary {
+                    background-color: rgba($primary, 0.08);
+                }
+
+                &.glow-tertiary {
+                    background-color: rgba($tertiary, 0.08);
+                }
+            }
+
+            .card-top {
+                display: flex;
+                align-items: flex-start;
+                gap: 16px;
+
+                .avatar-wrapper {
+                    position: relative;
+                    flex-shrink: 0;
+
+                    img {
+                        width: 56px;
+                        height: 56px;
+                        border-radius: $radius-lg;
+                        object-fit: cover;
+                        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+                    }
+
+                    .status-dot {
+                        position: absolute;
+                        bottom: -4px;
+                        right: -4px;
+                        width: 14px;
+                        height: 14px;
+                        border-radius: 50%;
+                        border: 3px solid $surface-container;
+
+                        &.online {
+                            background-color: $secondary;
+                        }
+
+                        &.offline {
+                            background-color: $outline;
+                        }
+                    }
+                }
+
+                // Group avatar stack
+                .avatar-stack {
+                    display: flex;
+                    flex-shrink: 0;
+
+                    .stack-item {
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 50%;
+                        border: 3px solid $surface-container;
+                        overflow: hidden;
+
+                        &:not(:first-child) {
+                            margin-left: -16px;
+                        }
+
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                        }
+
+                        &.stack-more {
+                            background-color: $surface-container-highest;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 10px;
+                            font-weight: 700;
+                            color: $tertiary;
+                        }
+                    }
+                }
+
+                .contact-info {
+                    flex: 1;
+                    min-width: 0;
+
+                    h3 {
+                        font-weight: 700;
+                        color: $on-surface;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        margin-bottom: 4px;
+                    }
+
+                    .last-message {
+                        font-size: 0.875rem;
+                        color: $on-surface-variant;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        margin-bottom: 12px;
+                    }
+
+                    .badge-row {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+
+                        .badge {
+                            display: inline-flex;
+                            align-items: center;
+                            padding: 2px 10px;
+                            border-radius: 9999px;
+                            font-size: 10px;
+                            font-weight: 700;
+                            text-transform: uppercase;
+                            letter-spacing: 0.08em;
+
+                            &.badge-secondary {
+                                background: rgba($secondary, 0.1);
+                                color: $secondary;
+                            }
+
+                            &.badge-primary {
+                                background: rgba($primary, 0.1);
+                                color: $primary;
+                            }
+
+                            &.badge-tertiary {
+                                background: rgba($tertiary, 0.1);
+                                color: $tertiary;
+                            }
+
+                            &.badge-outline {
+                                background: rgba($outline, 0.1);
+                                color: $outline;
+                            }
+                        }
+
+                        .pulse-dot {
+                            width: 8px;
+                            height: 8px;
+                            border-radius: 50%;
+                            background-color: $primary;
+                            animation: contact-pulse 2s infinite;
+                        }
+                    }
+                }
+            }
+
+            .card-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-top: 24px;
+
+                .last-seen {
+                    font-size: 10px;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.08em;
+                    color: $outline;
+                }
+
+                .card-actions {
+                    display: flex;
+                    gap: 8px;
+
+                    .action-btn {
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background-color: $surface-container-high;
+                        color: $on-surface;
+                        border: none;
+                        cursor: pointer;
+                        transition: all 0.2s ease;
+
+                        .material-symbols-outlined {
+                            font-size: 20px;
+                        }
+
+                        &.hover-secondary:hover {
+                            background-color: $secondary;
+                            color: $on-secondary;
+                        }
+
+                        &.hover-primary:hover {
+                            background-color: $primary;
+                            color: $on-primary;
+                        }
+
+                        &.hover-tertiary:hover {
+                            background-color: $tertiary;
+                            color: $on-tertiary;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Mobile FAB
+    .mobile-fab {
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, $primary, $primary-container);
+        color: $on-primary;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 30px rgba(255, 128, 228, 0.4);
+        transition: transform 0.2s ease;
+
+        @media (min-width: 768px) {
+            display: none;
+        }
+
+        &:hover {
+            transform: scale(1.1);
+        }
+
+        &:active {
+            transform: scale(0.9);
+        }
+
+        .material-symbols-outlined {
+            font-size: 28px;
+        }
+    }
+}
+
+@keyframes contact-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.3);
+        opacity: 0.7;
+    }
+}

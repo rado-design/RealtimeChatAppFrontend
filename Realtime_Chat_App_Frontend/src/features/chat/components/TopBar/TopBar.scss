@@ -1,0 +1,99 @@
+@use '../../../../styles/theme' as *;
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    height: 64px;
+    background-color: rgba($surface, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    flex-shrink: 0;
+
+    .top-bar__left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex: 1;
+
+        .top-bar__search {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background-color: $surface-container;
+            border-radius: 9999px;
+            padding: 6px 16px;
+            border: 1px solid rgba($outline-variant, 0.3);
+            transition: box-shadow 0.2s;
+            max-width: 320px;
+            width: 100%;
+
+            &:focus-within {
+                box-shadow: 0 0 0 2px rgba($secondary, 0.2);
+            }
+
+            @media (min-width: 640px) {
+                display: flex;
+            }
+
+            .material-symbols-outlined {
+                color: $on-surface-variant;
+                font-size: 20px;
+            }
+
+            input {
+                background: none;
+                border: none;
+                outline: none;
+                color: $on-surface;
+                font-size: 0.875rem;
+                width: 100%;
+
+                &::placeholder {
+                    color: $on-surface-variant;
+                    opacity: 0.5;
+                }
+            }
+        }
+    }
+
+    .top-bar__right {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: none;
+            border: none;
+            color: $on-surface-variant;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+
+            &:hover {
+                color: $on-surface;
+                background-color: $surface-variant;
+            }
+        }
+
+        .top-bar__avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid rgba($primary, 0.2);
+            object-fit: cover;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+    }
+}

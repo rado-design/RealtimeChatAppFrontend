@@ -1,44 +1,74 @@
 // Design System Specification: Luminous Connectivity (Stitch Aligned)
 
+$white: #ffffff;
+$black: #000000;
+
+// Surface
 $surface: #0b0e14;
-$surface-container: #161a21;
+$surface-dim: #0b0e14;
+$surface-bright: #282c36;
+$surface-container-lowest: #000000;
 $surface-container-low: #10131a;
+$surface-container: #161a21;
 $surface-container-high: #1c2028;
 $surface-container-highest: #22262f;
 $surface-variant: #22262f;
 
+// Primary
 $primary: #ff80e4;
+$primary-dim: #ff59e3;
 $primary-container: #ff61e3;
 $on-primary: #5a0050;
 $on-primary-fixed: #000000;
+$on-primary-container: #46003e;
 
+// Secondary
 $secondary: #00e3fd;
+$secondary-dim: #00d4ec;
 $secondary-container: #006875;
 $on-secondary: #004d57;
+$on-secondary-container: #e8fbff;
 
+// Tertiary
 $tertiary: #ffcd67;
+$tertiary-dim: #ecaf00;
 $tertiary-container: #fdbc00;
+$on-tertiary: #5f4500;
 
+// Error
 $error: #ff6e84;
+$on-error: #490013;
 
-$text-main: #ecedf6; // on-surface
-$text-muted: #a9abb3; // on-surface-variant
+// On-Surface
+$on-surface: #ecedf6;
+$on-surface-variant: #a9abb3;
+$outline: #73757d;
 $outline-variant: rgba(69, 72, 79, 0.2);
 
+// Semantic aliases
+$text-main: $on-surface;
+$text-muted: $on-surface-variant;
+
+// Radius
+$radius-md: 1rem;
 $radius-lg: 1rem;
 $radius-xl: 2rem;
 $radius-xxl: 3rem;
 $radius-full: 9999px;
 
-// Legacy support for older components
+// Legacy radius aliases
 $round-full: 9999px;
 $round-xl: 3rem;
 $round-md: 1rem;
 
+// Typography
 $font-headline: 'Plus Jakarta Sans', sans-serif;
 $font-body: 'Inter', sans-serif;
 
+// Transitions
 $transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ---------- Mixins ----------
 
 @mixin glass {
     background: rgba(34, 38, 47, 0.4);
@@ -56,4 +86,25 @@ $transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 @mixin neon-gradient($color1, $color2) {
     background: linear-gradient(135deg, $color1, $color2);
+}
+
+@mixin truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@mixin custom-scrollbar {
+    &::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #45484f;
+        border-radius: 10px;
+    }
 }

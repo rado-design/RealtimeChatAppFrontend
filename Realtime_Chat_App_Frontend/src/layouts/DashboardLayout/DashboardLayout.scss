@@ -1,0 +1,69 @@
+@use '../../styles/theme' as *;
+
+.dashboard-layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden; // Prevent horizontal scroll
+    background-color: $surface;
+
+    .dashboard-content {
+        flex: 1;
+        margin-left: 80px; // Matches mobile sidebar width
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        z-index: 1;
+        overflow-y: auto; // Allow pages to scroll vertically
+        height: 100vh;
+
+        // Scrollbar
+        &::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: #45484f;
+            border-radius: 10px;
+        }
+
+        @media (min-width: 768px) {
+            margin-left: 260px; // Matches desktop sidebar width
+        }
+    }
+
+    // Fluid Background Blobs
+    .bg-blobs {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: -10;
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.1;
+        }
+
+        .blob-primary {
+            top: -10%;
+            right: -5%;
+            width: 40%;
+            height: 40%;
+            background-color: $primary;
+        }
+
+        .blob-secondary {
+            bottom: -10%;
+            left: -5%;
+            width: 35%;
+            height: 35%;
+            background-color: $secondary;
+        }
+    }
+}
