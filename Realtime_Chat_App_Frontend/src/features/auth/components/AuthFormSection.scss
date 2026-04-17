@@ -1,0 +1,109 @@
+@use '../../../styles/theme' as *;
+
+.form-section {
+    flex: 1;
+    @include glass;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    @media (min-width: 768px) {
+        padding: 48px;
+    }
+
+    @media (min-width: 1024px) {
+        padding: 64px;
+    }
+
+    header {
+        margin-bottom: 32px;
+
+        h2 {
+            font-family: $font-headline;
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: $text-main;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: $text-muted;
+        }
+    }
+
+    .footer-link {
+        margin-top: 32px;
+        text-align: center;
+        color: $text-muted;
+
+        a {
+            color: $secondary;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: rgba($secondary, 0.3);
+            transition: all 0.2s ease;
+
+            &:hover {
+                color: $primary;
+            }
+        }
+    }
+
+    .divider {
+        position: relative;
+        margin: 32px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background-color: rgba($outline-variant, 0.2);
+        }
+
+        span {
+            position: relative;
+            background-color: transparent;
+            padding: 0 16px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba($text-main, 0.4);
+        }
+    }
+
+    .social-auth {
+        display: flex;
+        gap: 16px;
+
+        .social-button {
+            flex: 1;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 9999px;
+            background-color: $surface-container-high;
+            border: 1px solid rgba($outline-variant, 0.1);
+            color: $text-main;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background-color: $surface-variant;
+            }
+
+            svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    }
+}

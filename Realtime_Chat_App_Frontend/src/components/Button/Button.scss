@@ -1,0 +1,71 @@
+@use '../../styles/theme' as *;
+
+.btn {
+    height: 56px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, $primary, $primary-container);
+    color: $on-primary;
+    font-weight: 700;
+    font-size: 1.125rem;
+    border-radius: 9999px;
+    border: none;
+    @include neon-glow-primary;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: $font-body;
+
+    &:hover {
+        opacity: 0.9;
+        filter: brightness(1.1);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        filter: none;
+    }
+
+    &.secondary {
+        background: linear-gradient(135deg, $secondary, $secondary-container);
+        color: $on-secondary;
+        @include neon-glow-secondary;
+    }
+
+    &.social {
+        background: $surface-container-high;
+        border: 1px solid rgba($outline-variant, 0.1);
+        color: $text-main;
+        box-shadow: none;
+
+        &:hover {
+            background-color: $surface-variant;
+        }
+
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    .loader {
+        animation: spin 1s linear infinite;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

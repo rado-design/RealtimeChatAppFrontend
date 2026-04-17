@@ -12,7 +12,6 @@
     overflow-x: hidden;
     font-family: $font-body;
 
-    // Background Blobs (The Neon Fluidity)
     .bg-blobs {
         position: fixed;
         inset: 0;
@@ -70,7 +69,6 @@
         }
     }
 
-    // Left Section
     .hero-section {
         display: none;
         position: relative;
@@ -105,7 +103,7 @@
 
             h1 {
                 font-family: $font-headline;
-                font-size: 3.75rem; // display-lg
+                font-size: 3.75rem;
                 font-weight: 800;
                 color: $primary;
                 line-height: 1.1;
@@ -121,228 +119,19 @@
         }
     }
 
-    // Right Section (Form)
-    .form-section {
-        flex: 1;
-        @include glass;
-        padding: 32px;
-
-        @media (min-width: 768px) {
-            padding: 48px;
-        }
-
-        @media (min-width: 1024px) {
-            padding: 64px;
-        }
-
-        header {
-            margin-bottom: 32px;
-
-            h2 {
-                font-family: $font-headline;
-                font-size: 1.875rem;
-                font-weight: 700;
-                color: $text-main;
-                margin-bottom: 8px;
-            }
-
-            p {
-                color: $text-muted;
-            }
-        }
-
-        .register-form {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-
-            .input-group {
-                display: flex;
-                flex-direction: column;
-                gap: 6px;
-
-                label {
-                    font-size: 0.75rem;
-                    font-weight: 600;
-                    text-transform: uppercase;
-                    letter-spacing: 0.05em;
-                    color: $text-muted;
-                    padding-left: 4px;
-                }
-
-                input {
-                    height: 56px;
-                    padding: 0 20px;
-                    border-radius: $radius-lg;
-                    background-color: $surface-container-highest;
-                    border: none;
-                    color: $text-main;
-                    outline: none;
-                    transition: all 0.2s ease;
-
-                    &::placeholder {
-                        color: rgba($text-main, 0.3);
-                    }
-
-                    &:focus {
-                        box-shadow: 0 0 0 2px rgba($secondary, 0.3);
-                    }
-                }
-            }
-
-            .grid-row {
-                display: grid;
-                grid-template-columns: 1fr;
-                gap: 16px;
-
-                @media (min-width: 640px) {
-                    grid-template-columns: 1fr 1fr;
-                }
-            }
-
-            .submit-button {
-                height: 56px;
-                margin-top: 16px;
-                background: linear-gradient(135deg, $primary, $primary-container);
-                color: $on-primary-fixed;
-                font-weight: 700;
-                font-size: 1.125rem;
-                border-radius: 9999px;
-                border: none;
-                @include neon-glow-primary;
-                cursor: pointer;
-                transition: all 0.2s ease;
-
-                &:hover {
-                    opacity: 0.9;
-                }
-
-                &:active {
-                    transform: scale(0.98);
-                }
-
-                &:disabled {
-                    opacity: 0.6;
-                    cursor: not-allowed;
-                }
-            }
-        }
-
-        .divider {
-            position: relative;
-            margin: 32px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            &::before {
-                content: '';
-                position: absolute;
-                width: 100%;
-                height: 1px;
-                background-color: rgba($outline-variant, 0.2);
-            }
-
-            span {
-                position: relative;
-                background-color: transparent;
-                padding: 0 16px;
-                font-size: 0.75rem;
-                text-transform: uppercase;
-                letter-spacing: 0.1em;
-                color: rgba($text-main, 0.4);
-            }
-        }
-
-        .social-auth {
-            display: flex;
-            gap: 16px;
-
-            .social-button {
-                flex: 1;
-                height: 56px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 8px;
-                border-radius: 9999px;
-                background-color: $surface-container-high;
-                border: 1px solid rgba($outline-variant, 0.1);
-                color: $text-main;
-                font-weight: 500;
-                cursor: pointer;
-                transition: all 0.2s ease;
-
-                &:hover {
-                    background-color: $surface-variant;
-                }
-
-                svg {
-                    width: 20px;
-                    height: 20px;
-                }
-            }
-        }
-
-        .footer-link {
-            margin-top: 32px;
-            text-align: center;
-            color: $text-muted;
-
-            a {
-                color: $secondary;
-                font-weight: 600;
-                text-decoration: underline;
-                text-underline-offset: 4px;
-                text-decoration-color: rgba($secondary, 0.3);
-                transition: all 0.2s ease;
-
-                &:hover {
-                    color: $primary;
-                }
-            }
-        }
-    }
-
-    // Page Footer
-    .page-footer {
-        position: relative;
-        z-index: 10;
-        width: 100%;
+    .register-form {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 16px;
-        padding: 32px 0;
-        margin-top: auto;
+        gap: 20px;
 
-        .footer-nav {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 24px;
-            padding: 0 24px;
+        .grid-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
 
-            a {
-                font-size: 0.75rem;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 0.05em;
-                color: rgba($text-main, 0.3);
-                text-decoration: none;
-                transition: color 0.2s ease;
-
-                &:hover {
-                    color: $primary;
-                }
+            @media (min-width: 640px) {
+                grid-template-columns: 1fr 1fr;
             }
-        }
-
-        .copyright {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: rgba($text-main, 0.3);
         }
     }
 

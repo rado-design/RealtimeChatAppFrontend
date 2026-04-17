@@ -1,0 +1,60 @@
+@use '../../styles/theme' as *;
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+
+    .label-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 4px;
+
+        label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: $text-muted;
+        }
+    }
+
+    .input-wrapper {
+        position: relative;
+        width: 100%;
+
+        input {
+            width: 100%;
+            height: 56px;
+            padding: 0 20px;
+            border-radius: $radius-lg;
+            background-color: $surface-container-highest;
+            border: 1px solid transparent;
+            color: $text-main;
+            outline: none;
+            transition: all 0.2s ease;
+            font-family: $font-body;
+
+            &::placeholder {
+                color: rgba($text-main, 0.3);
+            }
+
+            &:focus {
+                border-color: rgba($secondary, 0.3);
+                box-shadow: 0 0 0 2px rgba($secondary, 0.1);
+            }
+
+            &.error {
+                border-color: rgba($error, 0.5);
+            }
+        }
+    }
+
+    .error-message {
+        color: $error;
+        font-size: 0.75rem;
+        padding: 0 4px;
+    }
+}
